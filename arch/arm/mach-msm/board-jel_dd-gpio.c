@@ -1,0 +1,622 @@
+/* arch/arm/mach-msm/board-jel_dd-gpio.c
+ * Copyright (C) 2011 HTC Corporation.
+ *
+ * This software is licensed under the terms of the GNU General Public
+ * License version 2, as published by the Free Software Foundation, and
+ * may be copied, distributed, and modified under those terms.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+*/
+
+#include <mach/gpiomux.h>
+#include "board-jel_dd.h"
+
+
+static struct gpiomux_setting gsbi3 = {
+	.func = GPIOMUX_FUNC_1,
+	.drv = GPIOMUX_DRV_8MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+
+#if 0
+static struct gpiomux_setting gsbi4 = {
+	.func = GPIOMUX_FUNC_1,
+	.drv = GPIOMUX_DRV_8MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+#endif
+
+static struct gpiomux_setting gsbi5[] = {
+       [0]={
+               .func = GPIOMUX_FUNC_1,
+               .drv = GPIOMUX_DRV_2MA,
+               .pull = GPIOMUX_PULL_NONE,
+       },
+       [1]={
+               .func = GPIOMUX_FUNC_1,
+               .drv = GPIOMUX_DRV_2MA,
+               .pull = GPIOMUX_PULL_UP,
+       },
+};
+
+static struct gpiomux_setting gsbi8 = {
+	.func = GPIOMUX_FUNC_1,
+	.drv = GPIOMUX_DRV_8MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+
+static struct gpiomux_setting gsbi12 = {
+	.func = GPIOMUX_FUNC_1,
+	.drv = GPIOMUX_DRV_8MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+
+#if 0
+
+static struct gpiomux_setting gsbi10 = {
+	.func = GPIOMUX_FUNC_2,
+	.drv = GPIOMUX_DRV_4MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+#endif
+
+static struct msm_gpiomux_config jel_dd_gsbi_configs[] __initdata = {
+	{
+		.gpio      = jel_dd_TP_I2C_SDA,	
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi3,
+		},
+	},
+	{
+		.gpio      = jel_dd_TP_I2C_SCL,	
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi3,
+		},
+	},
+	{
+		.gpio	   = JEL_DD_GPIO_GSM_UART_RX,
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi5[0],
+		},
+	},
+	{
+		.gpio	   = JEL_DD_GPIO_GSM_UART_TX,
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi5[1],
+		},
+	},
+	{
+		.gpio	   = JEL_DD_GPIO_GSM_UART_CTS,
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi5[1],
+		},
+	},
+	{
+		.gpio	   = JEL_DD_GPIO_GSM_UART_RTS,
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi5[0],
+		},
+	},
+#if 0
+	{
+		.gpio      = jel_dd_CAM_I2C_SDA,	
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi4,
+		},
+	},
+	{
+		.gpio      = jel_dd_CAM_I2C_SCL,	
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi4,
+		},
+	},
+	{
+		
+		.gpio      = jel_dd_MCAM_SPI_CLK,
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi10,
+		},
+	},
+	{
+		
+		.gpio      = jel_dd_MCAM_SPI_CS0,
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi10,
+		},
+	},
+	{
+		
+		.gpio      = jel_dd_MCAM_SPI_DI,
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi10,
+		},
+	},
+	{
+		
+		.gpio      = jel_dd_MCAM_SPI_DO,
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi10,
+		},
+	},
+#endif
+	{
+		.gpio	   = jel_dd_AC_I2C_SDA,	
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi8,
+		},
+	},
+	{
+		.gpio	   = jel_dd_AC_I2C_SCL,	
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi8,
+		},
+	},
+	{
+		.gpio      = jel_dd_SENSOR_I2C_SDA,	
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi12,
+		},
+	},
+	{
+		.gpio      = jel_dd_SENSOR_I2C_SCL,	
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &gsbi12,
+		},
+	},
+};
+
+static struct gpiomux_setting cdc_mclk = {
+	.func = GPIOMUX_FUNC_1,
+	.drv = GPIOMUX_DRV_8MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+
+static struct msm_gpiomux_config jel_dd_audio_codec_configs[] __initdata = {
+	{
+		.gpio = jel_dd_AUD_WCD_MCLK,
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &cdc_mclk,
+		},
+	},
+};
+
+static struct gpiomux_setting slimbus = {
+	.func = GPIOMUX_FUNC_1,
+	.drv = GPIOMUX_DRV_8MA,
+	.pull = GPIOMUX_PULL_KEEPER,
+};
+
+static struct msm_gpiomux_config jel_dd_slimbus_configs[] __initdata = {
+	{
+		.gpio	= jel_dd_AUD_WCD_SB_CLK,		
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &slimbus,
+		},
+	},
+	{
+		.gpio	= jel_dd_AUD_WCD_SB_DATA,		
+		.settings = {
+			[GPIOMUX_SUSPENDED] = &slimbus,
+		},
+	},
+};
+
+static struct gpiomux_setting wcnss_5wire_suspend_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv  = GPIOMUX_DRV_10MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+
+static struct gpiomux_setting wcnss_5wire_active_cfg = {
+	.func = GPIOMUX_FUNC_1,
+	.drv  = GPIOMUX_DRV_10MA,
+	.pull = GPIOMUX_PULL_DOWN,
+};
+
+struct msm_gpiomux_config wcnss_5wire_interface[] = {
+	{
+		.gpio = jel_dd_WCN_CMD_DATA2,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &wcnss_5wire_active_cfg,
+			[GPIOMUX_SUSPENDED] = &wcnss_5wire_suspend_cfg,
+		},
+	},
+	{
+		.gpio = jel_dd_WCN_CMD_DATA1,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &wcnss_5wire_active_cfg,
+			[GPIOMUX_SUSPENDED] = &wcnss_5wire_suspend_cfg,
+		},
+	},
+	{
+		.gpio = jel_dd_WCN_CMD_DATA0,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &wcnss_5wire_active_cfg,
+			[GPIOMUX_SUSPENDED] = &wcnss_5wire_suspend_cfg,
+		},
+	},
+	{
+		.gpio = jel_dd_WCN_CMD_SET,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &wcnss_5wire_active_cfg,
+			[GPIOMUX_SUSPENDED] = &wcnss_5wire_suspend_cfg,
+		},
+	},
+	{
+		.gpio = jel_dd_WCN_CMD_CLK,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &wcnss_5wire_active_cfg,
+			[GPIOMUX_SUSPENDED] = &wcnss_5wire_suspend_cfg,
+		},
+	},
+};
+
+static struct gpiomux_setting cam_settings[11] = {
+	{
+		.func = GPIOMUX_FUNC_GPIO, 
+		.drv = GPIOMUX_DRV_8MA,
+		.pull = GPIOMUX_PULL_DOWN,
+		.dir = GPIOMUX_IN,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_1, 
+		.drv = GPIOMUX_DRV_8MA,
+		.pull = GPIOMUX_PULL_NONE,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_GPIO, 
+		.drv = GPIOMUX_DRV_8MA,
+		.pull = GPIOMUX_PULL_NONE,
+		.dir = GPIOMUX_OUT_LOW,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_1, 
+		.drv = GPIOMUX_DRV_8MA,
+		.pull = GPIOMUX_PULL_NONE,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_2, 
+		.drv = GPIOMUX_DRV_8MA,
+		.pull = GPIOMUX_PULL_NONE,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_GPIO, 
+		.drv = GPIOMUX_DRV_4MA,
+		.pull = GPIOMUX_PULL_DOWN,
+		.dir = GPIOMUX_IN,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_2, 
+		.drv = GPIOMUX_DRV_2MA,
+		.pull = GPIOMUX_PULL_NONE,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_GPIO, 
+		.drv = GPIOMUX_DRV_2MA,
+		.pull = GPIOMUX_PULL_NONE,
+		.dir = GPIOMUX_IN,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_GPIO, 
+		.drv = GPIOMUX_DRV_2MA,
+		.pull = GPIOMUX_PULL_DOWN,
+		.dir = GPIOMUX_IN,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_GPIO, 
+		.drv = GPIOMUX_DRV_2MA,
+		.pull = GPIOMUX_PULL_NONE,
+		.dir = GPIOMUX_OUT_HIGH,
+	},
+
+	{
+		.func = GPIOMUX_FUNC_GPIO, 
+		.drv = GPIOMUX_DRV_2MA,
+		.pull = GPIOMUX_PULL_NONE,
+		.dir = GPIOMUX_OUT_LOW,
+	},
+
+};
+
+
+static struct msm_gpiomux_config jel_dd_cam_configs[] = {
+	{
+		.gpio = jel_dd_CAM_MCLK1,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &cam_settings[4], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[2], 
+		},
+	},
+	{
+		.gpio = jel_dd_CAM_MCLK0,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &cam_settings[1], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[2], 
+		},
+	},
+	{
+		.gpio = jel_dd_CAM_I2C_SDA,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &cam_settings[3], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[2],
+		},
+	},
+	{
+		.gpio = jel_dd_CAM_I2C_SCL,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &cam_settings[3], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[2],
+		},
+	},
+	{
+		.gpio = jel_dd_RAW_INTR0,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &cam_settings[7], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[8], 
+		},
+	},
+	{
+		.gpio = jel_dd_RAW_INTR1,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &cam_settings[7], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[8], 
+		},
+	},
+	
+	{
+		.gpio      = jel_dd_MCAM_SPI_CLK,
+		.settings = {
+			[GPIOMUX_ACTIVE] = &cam_settings[6], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[10],
+		},
+	},
+	{
+		.gpio      = jel_dd_MCAM_SPI_CS0,
+		.settings = {
+			[GPIOMUX_ACTIVE] = &cam_settings[6], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[10],
+		},
+	},
+	{
+		.gpio      = jel_dd_MCAM_SPI_DI,
+		.settings = {
+			[GPIOMUX_ACTIVE] = &cam_settings[6], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[10],
+		},
+	},
+	{
+		.gpio      = jel_dd_MCAM_SPI_DO,
+		.settings = {
+			[GPIOMUX_ACTIVE] = &cam_settings[6], 
+			[GPIOMUX_SUSPENDED] = &cam_settings[10],
+		},
+	},
+};
+
+static struct gpiomux_setting mdp_vsync_active_cfg = {
+	.func = GPIOMUX_FUNC_1,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_DOWN,
+};
+
+static struct gpiomux_setting mdp_vsync_suspend_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_DOWN,
+};
+
+static struct msm_gpiomux_config jel_dd_mdp_vsync_configs[] __initdata = {
+	{
+		.gpio = jel_dd_LCD_TE,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &mdp_vsync_active_cfg,
+			[GPIOMUX_SUSPENDED] = &mdp_vsync_suspend_cfg,
+		},
+	}
+};
+
+#ifdef CONFIG_FB_MSM_HDMI_MSM_PANEL
+
+static struct gpiomux_setting mhl_suspend_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+
+static struct gpiomux_setting mhl_active_1_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_UP,
+};
+
+static struct gpiomux_setting mhl_active_2_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_UP,
+};
+
+static struct msm_gpiomux_config jel_dd_mhl_configs[] __initdata = {
+	{
+		.gpio = jel_dd_MHL_RSTz,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &mhl_active_1_cfg,
+			[GPIOMUX_SUSPENDED] = &mhl_suspend_cfg,
+		},
+	},
+	{
+		.gpio = jel_dd_MHL_INT,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &mhl_active_2_cfg,
+			[GPIOMUX_SUSPENDED] = &mhl_suspend_cfg,
+		},
+	},
+};
+
+
+static struct gpiomux_setting hdmi_suspend_pd_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_DOWN,
+};
+static struct gpiomux_setting hdmi_suspend_np_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+
+
+static struct gpiomux_setting hdmi_active_1_cfg = {
+	.func = GPIOMUX_FUNC_1,
+	.drv = GPIOMUX_DRV_8MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+
+static struct gpiomux_setting hdmi_active_2_cfg = {
+	.func = GPIOMUX_FUNC_1,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_DOWN,
+};
+
+static struct msm_gpiomux_config jel_dd_hdmi_configs[] __initdata = {
+	{
+		.gpio = jel_dd_HDMI_DDC_CLK,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &hdmi_active_1_cfg,
+			[GPIOMUX_SUSPENDED] = &hdmi_suspend_np_cfg,
+		},
+	},
+	{
+		.gpio = jel_dd_HDMI_DDC_DATA,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &hdmi_active_1_cfg,
+			[GPIOMUX_SUSPENDED] = &hdmi_suspend_np_cfg,
+		},
+	},
+	{
+		.gpio = jel_dd_HDMI_HPD,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &hdmi_active_2_cfg,
+			[GPIOMUX_SUSPENDED] = &hdmi_suspend_pd_cfg,
+		},
+	},
+};
+#endif
+static struct gpiomux_setting usb_id_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_NONE,
+};
+
+static struct msm_gpiomux_config cable_detect_usbid_config[] __initdata = {
+	{
+		.gpio = jel_dd_USB_ID1,
+		.settings = {
+			[GPIOMUX_ACTIVE] = &usb_id_cfg,
+			[GPIOMUX_SUSPENDED] = &usb_id_cfg,
+		},
+	}
+};
+
+#ifdef CONFIG_PMIC8XXX_VIBRATOR_PWM
+static struct gpiomux_setting haptic_ena_act_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_NONE,
+	.dir = GPIOMUX_OUT_LOW,
+};
+
+static struct gpiomux_setting haptic_ena_sus_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_NONE,
+	.dir = GPIOMUX_OUT_LOW,
+};
+
+static struct gpiomux_setting haptic_ldo_act_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_NONE,
+	.dir = GPIOMUX_OUT_HIGH,
+};
+
+static struct gpiomux_setting haptic_ldo_sus_cfg = {
+	.func = GPIOMUX_FUNC_GPIO,
+	.drv = GPIOMUX_DRV_2MA,
+	.pull = GPIOMUX_PULL_NONE,
+	.dir = GPIOMUX_OUT_LOW,
+};
+
+static struct msm_gpiomux_config pm8xxxx_haptic_configs[] __initdata = {
+	{	
+		.gpio = jel_dd_HAPTIC_EN,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &haptic_ena_act_cfg,
+			[GPIOMUX_SUSPENDED] = &haptic_ena_sus_cfg,
+		},
+	},
+	{	
+		.gpio = jel_dd_V_HAPTIC_3V3_EN,
+		.settings = {
+			[GPIOMUX_ACTIVE]    = &haptic_ldo_act_cfg,
+			[GPIOMUX_SUSPENDED] = &haptic_ldo_sus_cfg,
+		},
+	},
+};
+#endif
+
+int __init jel_dd_gpiomux_init(void)
+{
+	int rc;
+
+	rc = msm_gpiomux_init(NR_GPIO_IRQS);
+	if (rc) {
+		pr_err(KERN_ERR "msm_gpiomux_init failed %d\n", rc);
+		return rc;
+	}
+
+	msm_gpiomux_install(jel_dd_cam_configs,
+			ARRAY_SIZE(jel_dd_cam_configs));
+
+	msm_gpiomux_install(jel_dd_gsbi_configs,
+			ARRAY_SIZE(jel_dd_gsbi_configs));
+
+	msm_gpiomux_install(jel_dd_slimbus_configs,
+			ARRAY_SIZE(jel_dd_slimbus_configs));
+
+	msm_gpiomux_install(jel_dd_audio_codec_configs,
+			ARRAY_SIZE(jel_dd_audio_codec_configs));
+
+#ifdef CONFIG_FB_MSM_HDMI_MSM_PANEL
+	msm_gpiomux_install(jel_dd_hdmi_configs,
+			ARRAY_SIZE(jel_dd_hdmi_configs));
+	msm_gpiomux_install(jel_dd_mhl_configs,
+			ARRAY_SIZE(jel_dd_mhl_configs));
+#endif
+
+	msm_gpiomux_install(jel_dd_mdp_vsync_configs,
+			ARRAY_SIZE(jel_dd_mdp_vsync_configs));
+
+	msm_gpiomux_install(wcnss_5wire_interface,
+			ARRAY_SIZE(wcnss_5wire_interface));
+
+	msm_gpiomux_install(cable_detect_usbid_config,
+			ARRAY_SIZE(cable_detect_usbid_config));
+
+#ifdef CONFIG_PMIC8XXX_VIBRATOR_PWM
+	msm_gpiomux_install(pm8xxxx_haptic_configs,
+			ARRAY_SIZE(pm8xxxx_haptic_configs));
+#endif
+	return 0;
+}
